@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae - Dr. Mohammed S. Abdo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --spacing: 2rem;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family:  Poppins ,  Segoe UI , Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding-top: 70px;
+            background-attachment: fixed;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            box-shadow: var(--shadow);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 3px solid white;
+            overflow: hidden;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 1.05rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: var(--spacing);
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url( data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,0 100,0 100,100" fill="rgba(255,255,255,0.05)"/></svg> );
+            background-size: 100% 100%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .hero-title {
+            background: rgba(0, 0, 0, 0.2);
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        /* Main Content */
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 35px;
+            margin-bottom: var(--spacing);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--secondary), var(--primary));
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+            position: relative;
+            font-size: 1.9rem;
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 3px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 20px 0;
+            gap: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            background: rgba(52, 152, 219, 0.08);
+            padding: 15px;
+            border-radius: 10px;
+            flex: 1 1 300px;
+        }
+
+        .contact-icon {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .info-item {
+            margin-bottom: 25px;
+            background: rgba(236, 240, 241, 0.4);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .info-item h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .info-item h3::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .info-item ul {
+            padding-left: 20px;
+            list-style-type: none;
+        }
+
+        .info-item li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 1.5em;
+        }
+
+        .info-item li::before {
+            content: "•";
+            color: var(--secondary);
+            font-weight: bold;
+            position: absolute;
+            left: 0.5em;
+        }
+
+        /* Publications Page */
+        .publication-year {
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .publication-year h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.7rem;
+            background: rgba(52, 152, 219, 0.1);
+            padding: 10px 20px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .publication-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px dashed #e0e0e0;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .publication-item::before {
+            content: "📄";
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 1.2rem;
+        }
+
+        .publication-item:last-child {
+            border-bottom: none;
+        }
+
+        .publication-item a {
+            color: var(--secondary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .publication-item a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        .publication-item p {
+            margin: 8px 0;
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .publication-type {
+            display: inline-block;
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--accent);
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .publication-links {
+            margin-top: 8px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .publication-link {
+            display: inline-block;
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--secondary);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .publication-link:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Website Icons */
+        .website-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .website-icon {
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            transition: var(--transition);
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .website-icon:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 7px 15px rgba(0,0,0,0.15);
+        }
+
+        .website-icon i {
+            margin-right: 8px;
+            font-size: 1.3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+            margin-top: var(--spacing);
+            position: relative;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: var(--accent);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .social-icons a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: white;
+            color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .contact-item {
+                flex: 1 1 100%;
+            }
+            
+            .website-icon {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .card {
+            animation: fadeIn 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .card:nth-child(1) { animation-delay: 0.1s; }
+        .card:nth-child(2) { animation-delay: 0.2s; }
+        .card:nth-child(3) { animation-delay: 0.3s; }
+        .card:nth-child(4) { animation-delay: 0.4s; }
+        .card:nth-child(5) { animation-delay: 0.5s; }
+        .card:nth-child(6) { animation-delay: 0.6s; }
+        .card:nth-child(7) { animation-delay: 0.7s; }
+        
+        /* Upload Button */
+        .upload-btn {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .upload-btn:hover {
+            background: #c0392b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+        
+        .upload-container {
+            text-align: center;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Success message */
+        .success-message {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Publication search/filter */
+        .publication-search {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .publication-search input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding-left: 50px;
+        }
+
+        .publication-search i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+
+        .publication-counter {
+            text-align: right;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        
+        /* Add new style for hidden upload container */
+        .upload-container.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <div class="container header-container">
+            <div class="logo">
+                <div class="profile-img">
+                    <img id="profile-picture" src="data:image/svg+xml;utf8,<svg xmlns= http://www.w3.org/2000/svg  width= 100  height= 100  viewBox= 0 0 100 100 ><rect width= 100  height= 100  fill= %233498db /><text x= 50%  y= 50%  dominant-baseline= middle  text-anchor= middle  font-size= 40  fill= white >MSA</text></svg>" alt="Dr. Mohammed S. Abdo">
+                </div>
+                <div class="logo-text">Dr. Mohammed S. Abdo</div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active">Home</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Dr. Mohammed S. Abdo</h1>
+            <p>Assistant Vice President of Hodeidah University for Postgraduate Studies and Scientific Research</p>
+            <div class="hero-title">Hodeidah University, Yemen</div>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="card" id="personal">
+            <h2 class="section-title">Personal Information</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Address</h4>
+                        <p>Apartment 08, Jizan Street, Hodeidah, Yemen</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p><a href="tel:+967734988638">+967 734988638</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4>Email</h4>
+                        <p><a href="mailto:msabdo@hoduniv.net.ye">msabdo@hoduniv.net.ye</a></p>
+                        <p><a href="mailto:msabdo1977@gmail.com">msabdo1977@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div>
+                        <h4>Homepage</h4>
+                        <p><a href="https://orcid.org/0000-0001-9085-324X" target="_blank">https://orcid.org/0000-0001-9085-324X</a></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Current Positions and Affiliations</h3>
+                    <ul>
+                        <li>Assistant to the President of Hodeidah University for Postgraduate Studies and Scientific Research</li>
+                        <li>Associate Professor, Mathematics Department, Faculty of Education, Hodeidah University</li>
+                        <li>Vice Dean of the Faculty of Education for Postgraduate Studies, Hodeidah University</li>
+                        <li>Chairman of the Plagiarism Examination Committee</li>
+                        <li>Chairman of the Publication Ethics Committee at Hodeidah University</li>
+                    </ul>
+                </div>
+                
+                <div class="info-item">
+                    <h3>Research Areas</h3>
+                    <p>My research focuses on fractional calculus, the theory of fractional differential equations/inclusions, and fixed point theory. These topics relate to the analytical study of fractional differential equations, such as the existence, uniqueness, continuous dependence, and stability of solutions. In general, nonlinear analysis in applied mathematics is one of the main branches of my research. I am particularly interested in mathematical models that describe biological and medical phenomena.</p>
+                    
+                    <h3>Other Research Areas</h3>
+                    <p>Mathematical analysis; Functional analysis; Nonlinear analysis; Differential equations; Fractional differential equations; Fractional calculus; Fixed point theory; Topology; Fuzzy mathematics.</p>
+                </div>
+            </div>
+            
+            <div class="upload-container" id="upload-container">
+                <button class="upload-btn" id="upload-btn">
+                    <i class="fas fa-upload"></i> Upload Profile Picture
+                </button>
+                <input type="file" id="profile-upload" accept="image/*" style="display: none;">
+                <div class="success-message" id="success-message">Your picture has been updated successfully! The image will remain even after refreshing the page</div>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2 class="section-title">Researcher Profiles</h2>
+            <div class="website-icons">
+                <a href="https://www.scopus.com/authid/detail.uri?authorId=57792663600" class="website-icon" target="_blank">
+                    <i class="fas fa-chart-line"></i> Scopus (H-Index=24)
+                </a>
+                <a href="https://www.linkedin.com/in/mohammed-s-abdo-335190199/?trk=opento_sprofile_details" class="website-icon" target="_blank">
+                    <i class="fab fa-linkedin-in"></i> LinkedIn
+                </a>
+                <a href="https://publons.com/researcher/3246813/mohammed-s-abdo/" class="website-icon" target="_blank">
+                    <i class="fas fa-book"></i> Web of Science (H-Index=22)
+                </a>
+                <a href="https://scholar.google.com/citations?user=TU_NoDYAAAAJ&hl=en" class="website-icon" target="_blank">
+                    <i class="fas fa-graduation-cap"></i> Google Scholar (H-Index=28)
+                </a>
+                <a href="https://www.researchgate.net/profile/Mohammed_Abdo12" class="website-icon" target="_blank">
+                    <i class="fab fa-researchgate"></i> ResearchGate (H-Index=29)
+                </a>
+                <a href="https://orcid.org/0000-0001-9085-324X" class="website-icon" target="_blank">
+                    <i class="fab fa-orcid"></i> ORCID
+                </a>
+            </div>
+        </section>
+        
+        <section class="card" id="publications">
+            <h2 class="section-title">Publications List</h2>
+            
+            <div class="publication-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-publications" placeholder="Search publications by title, year, or keyword...">
+                <div class="publication-counter">Total Publications: <span id="publication-count">160</span></div>
+            </div>
+            
+            <div class="publication-year">
+                <h2>2025 Publications</h2>
+                <div class="publication-item">
+                    <a href="https://example.com/publication1" target="_blank">Lachouri, A., Mohammed S. Abdo, & Ardjouni, A. (2025). On a class of system of generalized neutral hyperbolic partial fractional differential equations. Nonlinear Studies, 31(1).</a>
+                    <p>Theoretical study on systems of generalized neutral hyperbolic partial fractional differential equations</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://example.com/publication1" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.chaos.2020.109867" target="_blank">.</a>
+                    <p>New error estimate for a finite difference scheme for a fractional transport-advection equation with a zero-order term</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.aej.2024.10.002" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.aej.2024.10.002" target="_blank">Mehri, Allaoua, Hakima Bouhadjera, Mohammed S. Abdo, Najla Alghamdi, and Sahar Ahmed Idris. "A new error estimate of a finite difference scheme for a fractional transport-advection equation with zero order term." Alexandria Engineering Journal 110 (2025): 186-192.</a>
+                    <p>New error estimate for a finite difference scheme for a fractional transport-advection equation with a zero-order term</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.aej.2024.10.002" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.compbiomed.2025.110514" target="_blank">Mohammed S. Abdo, Najla Alghamdi, Hadeel Z. Alzumi, Wafa Shammakh, (2025). Fractional-order modeling of tuberculosis and diabetes mellitus co-existence dynamics, Computers in Biology and Medicine, 195, 2025, 110514</a>
+                    <p>Fractional-order modeling of the co-existence dynamics of tuberculosis and diabetes mellitus</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.compbiomed.2025.110514" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1038/s41598-024-81791-3" target="_blank">Aslam, M. W., Zafar, A. A., Aslam, M. N., Bhatti, A. A., Hussain, T., Iqbal, M., & Mohammed S. Abdo (2025). Particle swarm optimization based analysis to unlocking the neutrino mass puzzle using flavor symmetry. Scientific Reports, 15(1), 5129.</a>
+                    <p>Particle swarm optimization-based analysis for unlocking the neutrino mass puzzle using flavor symmetry</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1038/s41598-024-81791-3" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/jofs/5543527" target="_blank">Hakima B., Mohammed S. Abdo, Hadeel Z. A., Wafa S.  Some Results of Fixed Points in Complete b-Metric-Like Space With Application. Journal of Function Spaces, 2025(1):1-13</a>
+                    <p>Results on fixed points in complete b-metric-like spaces with applications</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/jofs/5543527" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.3390/math13071113" target="_blank">Meraa A., Mohammed S. Abdo, Najla A. and Muath A. (2025) Analyzing Coupled Delayed Fractional Systems: Theoretical Insights and Numerical Approaches. Mathematics, 13(7), 1113</a>
+                    <p>Analysis of coupled delayed fractional systems with theoretical and numerical approaches</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.3390/math13071113" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.37256/cm.6220256396" target="_blank">Neamah, M. K., Ibrahim, A., Aljaaidi, T. A., Mohammed S. Abdo (2025). (k, g)-Fractional Integral Hermite-Hadamard Type Inequalities Involving Convex and Symmetric Functions. Contemporary Mathematics, 6(2), 1551-1577.</a>
+                    <p>(k, g)-Fractional integral Hermite-Hadamard type inequalities involving convex and symmetric functions</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.37256/cm.6220256396" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.37256/cm.6220256394" target="_blank">Neamah, M. K., Ibrahim, A., Aljaaidi, T. A., Mohammed S. Abdo (2025). Grüss-Type Inequalities Involving Bounds Constant via Analytic Kernel Fractional Integral. Contemporary Mathematics, 6(2), 2004-2026.</a>
+                    <p>Grüss-type inequalities involving bounds constant via analytic kernel fractional integral</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.37256/cm.6220256394" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/cmm4/9946126" target="_blank">Abdulwasaa, M. A., Salah, E. Y., Mohammed S. Abdo, Sontakke, B., Ahmed Idris, S., Al-Kamarany, M. A. (2025). A Detailed Study of ABC‐Type Fractal–Fractional Dynamical Model of HIV/AIDS. Computational and Mathematical Methods, 2025(1), 9946126.</a>
+                    <p>Detailed study of ABC-type fractal-fractional dynamical model of HIV/AIDS</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/cmm4/9946126" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="publication-year">
+                <h2>2024 Publications</h2>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.aej.2023.12.036" target="_blank">Benzahi, A., Abada, N., Arar, N., Idris, S. A., Mohammed S. Abdo & Shatanawi, W. Caputo-Fabrizio type fractional differential equations with non-instantaneous impulses: Existence and stability results. Alexandria Engineering Journal, 87, (2024), 186-200.</a>
+                    <p>Caputo-Fabrizio type fractional differential equations with non-instantaneous impulses: Existence and stability results</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.aej.2023.12.036" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.heliyon.2024.e25440" target="_blank">Abdulwasaa, M. A., Kawale, S. V., Mohammed S. Abdo., Albalwi, M. D., Shah, K., Abdalla, B., & Abdeljawad, T. (2024). Statistical and computational analysis for corruption and poverty model using Caputo-type fractional differential equations. Heliyon. 10 (2024) e25440</a>
+                    <p>Statistical and computational analysis for corruption and poverty model using Caputo-type fractional differential equations</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.heliyon.2024.e25440" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="#" target="_blank">Lachouri, A., Mohammed S. Abdo & Ardjouni, A. (2024). On a class of system of generalized neutral hyperbolic partial fractional differential equations. Nonlinear Studies, 31(1), 61-75.</a>
+                    <p>On a class of system of generalized neutral hyperbolic partial fractional differential equations</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="#" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2024/1958622" target="_blank">Esam Y. Salah,Bhausaheb Sontakke,Mohammed S. Abdo,Wasfi Shatanawi,Kamaleldin Abodayeh,and M. Daher Albalwi, Conformable Fractional-Order Modeling and Analysis of HIV/AIDS Transmission Dynamics, International Journal of Differential Equations, Volume 2024 | Article ID 1958622</a>
+                    <p>Conformable fractional-order modeling and analysis of HIV/AIDS transmission dynamics</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2024/1958622" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.padiff.2024.100721" target="_blank">Mehri, A., Bouhadjera, H., Mohammed S. Abdo,  Alzumi, H. Z., & Shammakh, W. (2024). Finite element method for fractional order parabolic obstacle problem with nonlinear source term. Partial Differential Equations in Applied Mathematics, 10, 100721.</a>
+                    <p>Finite element method for fractional order parabolic obstacle problem with nonlinear source term</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.padiff.2024.100721" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2024/2274198" target="_blank">Mohammed S. Abdo, Idris, S. A., Albalwi, M. D., & Idris, T. A. (2024). Study of Hybrid Problems under Exponential Type Fractional‐Order Derivatives. Journal of Mathematics, 2024(1), 2274198.</a>
+                    <p>Study of hybrid problems under exponential type fractional-order derivatives</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2024/2274198" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.jksus.2024.103352" target="_blank">Sadek, L., Baleanu, D., Mohammed S. Abdo & Shatanawi, W. (2024). Introducing novel Θ-fractional operators: Advances in fractional calculus. Journal of King Saud University-Science, Volume 36, Issue 9, October 2024, 103352.</a>
+                    <p>Introducing novel Θ-fractional operators: Advances in fractional calculus</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.jksus.2024.103352" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.37256/cm.5420245366" target="_blank">Neamah, M. K., Ibrahim, A., Aljaaidi, T. A., & Mohammed S. Abdo (2024). Certain Weighted Fractional Integral Inequalities Involving Convex Functions. Contemporary Mathematics, 5863-5880.</a>
+                    <p>Certain weighted fractional integral inequalities involving convex functions</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.37256/cm.5420245366" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="publication-year">
+                <h2>2023 Publications</h2>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2023/8316373" target="_blank">Leila Ait kaki, Nouria Arar, Mohammed S. Abdo,and M. Daher Albalwi, Existence of a Generalized Solution for the Fractional Contact Problem," Journal of Mathematics (Scopus, ISI, Q1, IF=1.55), vol. 2023, Article ID 8316373, 12 pages, 2023.</a>
+                    <p>Existence of a generalized solution for the fractional contact problem</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2023/8316373" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="#" target="_blank">Hojjat Afshari, Mohammed S. Abdo , M. N. Sahlan, Some New Existence Results For Boundary Value Problems Involving Ψ-Caputo Fractional Derivative, TWMS Journal of Applied and Engineering Mathematics (Scopus, Q2), 13(1), 246-255, 2023.</a>
+                    <p>New existence results for boundary value problems involving Ψ-Caputo fractional derivative</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="#" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2023/8788970" target="_blank">Al-Humaiqani, A., Mohammed S. Abdo, Albalwi, M. D., & El-Dessoky, M. M. (2023). On the New Conformable Double Laplace Transform with Application. Journal of Mathematics, 2023, 8788970.</a>
+                    <p>Study on the new conformable double Laplace transform and its application</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2023/8788970" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2023/3449339" target="_blank">Mohammed S. Abdo, Al-Kamarany, A. M., & Qasem, M. A. M. (2023). New Results on Local Fractional Sumudu Transform Method for Local Fractional Partial Differential Equations. Journal of Function Spaces, 2023, 3449339.</a>
+                    <p>New results on local fractional Sumudu transform method for local fractional partial differential equations</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2023/3449339" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2023/9950570" target="_blank">Salah, E. Y., Mohammed S. Abdo, Sontakke, B., Idris, S. A., & Albalwi, M. D. (2023). A Numerical Approach for Solving a Two-Dimensional Time-Fractional Order Equation with a Variable Coefficient. Journal of Mathematics, 2023, 9950570.</a>
+                    <p>Numerical approach for solving a two-dimensional time-fractional order equation with a variable coefficient</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2023/9950570" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.3390/fractalfract7070549" target="_blank">Mohammed S. Abdo, Al-Kamarany, A. M., El-Dessoky, M. M., & Qasem, M. A. M. (2023). Solving Time-Fractional Third-Order Korteweg–de Vries Equation Using the Local Fractional Series Expansion Method. Fractal and Fractional, 7(7), 549.</a>
+                    <p>Solving time-fractional third-order Korteweg–de Vries equation using the local fractional series expansion method</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.3390/fractalfract7070549" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1007/s40571-022-00569-z" target="_blank">Abdellatif, B., Naas, A., Maamar, B., & Mohammed S. Abdo. (2023). Analysis of a fractional boundary value problem involving Riesz-Caputo fractional derivative. Advances in the Theory of Nonlinear Analysis and its Applications, 6(1), 14–27.</a>
+                    <p>Analysis of a fractional boundary value problem involving Riesz-Caputo fractional derivative</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1007/s40571-022-00569-z" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.jksus.2023.102711" target="_blank">Al-Kamarany, A. M., Mohammed S. Abdo, Qasem, M. A. M., & Jarad, F. (2023). Qualitative analysis of a fractional-order model of hepatitis B virus. Journal of King Saud University - Science, 35(3), 102711.</a>
+                    <p>Qualitative analysis of a fractional-order model of hepatitis B virus</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.jksus.2023.102711" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2023/9721703" target="_blank">Almalahi, M. A., Mohammed S. Abdo, & Albalwi, M. D. (2023). Fixed Point Theory for Some New Iterative Methods in the Sense of Generalized (α, β)-Contractive Mapping. Journal of Function Spaces, 2023, 9721703.</a>
+                    <p>Fixed point theory for some new iterative methods in the sense of generalized (α, β)-contractive mapping</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2023/9721703" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.3390/fractalfract7040330" target="_blank">Mohammed S. Abdo, Al-Kamarany, A. M., & Qasem, M. A. M. (2023). A Numerical Study for Solving the Fractional-Order Coupled Viscoelastic Fluid Flow Model in Pipes. Fractal and Fractional, 7(4), 330.</a>
+                    <p>Numerical study for solving the fractional-order coupled viscoelastic fluid flow model in pipes</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.3390/fractalfract7040330" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2023/7989932" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Albalwi, M. D. (2023). Application of Fractional Calculus in Analyzing a Dynamical Model of Coronavirus Disease (COVID-19). Journal of Function Spaces, 2023, 7989932.</a>
+                    <p>Application of fractional calculus in analyzing a dynamical model of Coronavirus Disease (COVID-19)</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2023/7989932" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.jksus.2023.102604" target="_blank">Sadeq, L., Mohammed S. Abdo, & Shatanawi, W. (2023). Fractional-order mathematical model of the impact of fear in the spread of malware attacks. Journal of King Saud University - Science, 35(2), 102604.</a>
+                    <p>Fractional-order mathematical model of the impact of fear in the spread of malware attacks</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.jksus.2023.102604" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2023/6007469" target="_blank">Abdulwasaa, M. A., Salah, E. Y., Mohammed S. Abdo, Abdeljawad, T., & Albalwi, M. D. (2023). Stability Analysis of a Coupled System of Fractional Order in the Context of a New Fractional Operator. Computational and Mathematical Methods, 2023, 6007469.</a>
+                    <p>Stability analysis of a coupled system of fractional order in the context of a new fractional operator</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2023/6007469" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1007/s11075-022-01452-y" target="_blank">Mohammed S. Abdo, Al-Kamarany, A. M., & Qasem, M. A. M. (2023). A new approach for solving fractional coupled Navier–Stokes equations via a local fractional operator. Numerical Algorithms, 92(1), 185–198.</a>
+                    <p>New approach for solving fractional coupled Navier–Stokes equations via a local fractional operator</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1007/s11075-022-01452-y" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.3390/math11010156" target="_blank">Al-Kamarany, A. M., Mohammed S. Abdo, & Qasem, M. A. M. (2023). Solution of Local Fractional Coupled Navier–Stokes Equations by Using Local Fractional Laplace Variational Iteration Method. Mathematics, 11(1), 156.</a>
+                    <p>Solution of local fractional coupled Navier–Stokes equations by using local fractional Laplace variational iteration method</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.3390/math11010156" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.jksus.2022.102434" target="_blank">Qasem, M. A. M., Mohammed S. Abdo, & Al-Kamarany, A. M. (2023). Applications of the New Local Fractional Sumudu Decomposition Method for Solving Local Fractional Heat Transfer Equations. Journal of King Saud University - Science, 35(1), 102434.</a>
+                    <p>Applications of the new local fractional Sumudu decomposition method for solving local fractional heat transfer equations</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.jksus.2022.102434" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="publication-year">
+                <h2>2022 Publications</h2>
+                <div class="publication-item">
+                    <a href="#" target="_blank">A.M. Saeed, M.A. Almalahi, and Mohammed S. Abdo. Explicit iteration and unique solution for ϕ-Hilfer type fractional Langevin equations. AIMS Mathematics (Scopus, ISI, Q2, IF=2.1), 7(3), (2022), 3456-3476.</a>
+                    <p>Explicit iteration and unique solution for ϕ-Hilfer type fractional Langevin equations</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="#" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.31197/atnaa.927938" target="_blank">B. Abdellatif, A. Naas, B. Maamar, and  Mohammed S Abdo.  Analysis of a fractional boundary value problem involving Riesz-Caputo fractional derivative.  Advances in the Theory of Nonlinear Analysis and its Application (Scopus, IF=0.8),  6( 1), (2022), 14 – 27.</a>
+                    <p>Analysis of a fractional boundary value problem involving Riesz-Caputo fractional derivative</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.31197/atnaa.927938" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2022/9431804" target="_blank">Qasem, M. A. M., Mohammed S. Abdo, & Al-Kamarany, A. M. (2022). Applying the Local Fractional Natural Transform Method to the Local Fractional Tricomi Equation. Journal of Function Spaces, 2022, 9431804.</a>
+                    <p>Applying the local fractional natural transform method to the local fractional Tricomi equation</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2022/9431804" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1007/s11075-021-01255-y" target="_blank">Abdo, M. S., Qasem, M. A. M., Al-Kamarany, A. M., Baleanu, D., & Al-Hammami, S. A. A. (2022). A New Approach for Solving Linear and Nonlinear Local Fractional Volterra Integral Equations of the Second Kind. Numerical Algorithms, 89(4), 1845–1862.</a>
+                    <p>New approach for solving linear and nonlinear local fractional Volterra integral equations of the second kind</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1007/s11075-021-01255-y" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2022/6890250" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Al-Hammami, S. A. A. (2022). Solving Local Fractional Initial Value Problems Using the Local Fractional Sumudu Adomian Decomposition Method. Journal of Function Spaces, 2022, 6890250.</a>
+                    <p>Solving local fractional initial value problems using the local fractional Sumudu Adomian decomposition method</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2022/6890250" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.3390/math10030327" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Baleanu, D. (2022). Existence of Solutions for Nonlinear Local Fractional Volterra Integral Equations of the First Kind. Mathematics, 10(3), 327.</a>
+                    <p>Existence of solutions for nonlinear local fractional Volterra integral equations of the first kind</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.3390/math10030327" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.jksus.2021.101851" target="_blank">Al-Kamarany, A. M., Mohammed S. Abdo, Qasem, M. A. M., & Jarad, F. (2022). Applications of Local Fractional Derivatives and Local Fractional Integral Operators. Journal of King Saud University - Science, 34(3), 101851.</a>
+                    <p>Applications of local fractional derivatives and local fractional integral operators</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.jksus.2021.101851" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.3390/fractalfract6010022" target="_blank">Al-Kamarany, A. M., Mohammed S. Abdo, & Qasem, M. A. M. (2022). Local Fractional Diffusion Equation by Using Local Fractional Integral Transforms. Fractal and Fractional, 6(1), 22.</a>
+                    <p>Local fractional diffusion equation by using local fractional integral transforms</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.3390/fractalfract6010022" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="publication-year">
+                <h2>2021 Publications</h2>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1007/s12215-020-00484-8" target="_blank">M.A. Almalahi, Mohammed S. Abdo, and S.K. Panchal. Existence and Ulam–Hyers–Mittag-Leffler stability results of ψ-Hilfer nonlocal Cauchy problem.  Rendiconti del Circolo Matematico di Palermo Series 2 (Scopus, ISI, Q2, IF=0.5), 70,  (2021), 57–77.</a>
+                    <p>Existence and Ulam–Hyers–Mittag-Leffler stability results of ψ-Hilfer nonlocal Cauchy problem</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1007/s12215-020-00484-8" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.rinp.2020.103702" target="_blank">M.A. Abdulwasaa, Mohammed S Abdo, K. Shah, T.A. Nofal, S.K. Panchal, S.V.  Kawale, and A.H.  Abdel-Aty. Fractal-fractional  mathematical  modeling and forecasting of new cases and deaths of COVID-19 epidemic outbreaks in India. Results in Physics (Scopus, ISI, Q1, IF=3.5),  20, (2021), 103702.</a>
+                    <p>Fractal-fractional mathematical modeling and forecasting of COVID-19 epidemic outbreaks in India</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.rinp.2020.103702" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2021/6647192" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Baleanu, D. (2021). Existence and Uniqueness of the Solution for a Class of Coupled Systems of Local Fractional Caputo-Fabrizio Differential Equations. Journal of Function Spaces, 2021, 6647192.</a>
+                    <p>Existence and uniqueness of the solution for a class of coupled systems of local fractional Caputo-Fabrizio differential equations</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2021/6647192" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1016/j.jksus.2021.101416" target="_blank">Al-Kamarany, A. M., Mohammed S. Abdo, Qasem, M. A. M., & Jarad, F. (2021). New Applications of Local Fractional Laplace Variational Iteration Method to Local Fractional Heat Transfer Equations. Journal of King Saud University - Science, 33(7), 101416.</a>
+                    <p>New applications of local fractional Laplace variational iteration method to local fractional heat transfer equations</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1016/j.jksus.2021.101416" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2021/5526017" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Al-Hammami, S. A. A. (2021). A Study of Local Fractional Differential Equations Using Local Fractional Integral Transforms. Journal of Function Spaces, 2021, 5526017.</a>
+                    <p>Study of local fractional differential equations using local fractional integral transforms</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2021/5526017" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2021/6620573" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Abdeljawad, T. (2021). Applications of the Local Fractional Sumudu Transform for Solving Local Fractional Differential Equations. Journal of Function Spaces, 2021, 6620573.</a>
+                    <p>Applications of the local fractional Sumudu transform for solving local fractional differential equations</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2021/6620573" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2021/5526017" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Al-Hammami, S. A. A. (2021). A Study of Local Fractional Differential Equations Using Local Fractional Integral Transforms. Journal of Function Spaces, 2021, 5526017.</a>
+                    <p>Study of local fractional differential equations using local fractional integral transforms</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2021/5526017" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="publication-year">
+                <h2>2020 Publications</h2>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2020/6932483" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). Existence and Ulam–Hyers–Mittag-Leffler stability of solutions to a class of nonlinear fractional differential equations. Journal of Function Spaces, 2020, 6932483.</a>
+                    <p>Existence and Ulam–Hyers–Mittag-Leffler stability of solutions to a class of nonlinear fractional differential equations</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2020/6932483" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1007/s40571-020-00366-4" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). Fractional differential equations with generalized fractional derivatives in the sense of Hilfer. Advances in the Theory of Nonlinear Analysis and its Applications, 4(4), 184–198.</a>
+                    <p>Fractional differential equations with generalized fractional derivatives in the sense of Hilfer</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1007/s40571-020-00366-4" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2020/2650893" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). On the existence and uniqueness of solutions for a class of fractional differential equations involving Hilfer-Katugampola fractional derivative. Journal of Function Spaces, 2020, 2650893.</a>
+                    <p>On the existence and uniqueness of solutions for a class of fractional differential equations involving Hilfer-Katugampola fractional derivative</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2020/2650893" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1007/s40571-020-00305-3" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). Existence and Ulam–Hyers–Mittag-Leffler stability for a class of fractional differential equations with impulses. Advances in the Theory of Nonlinear Analysis and its Applications, 4(3), 114–126.</a>
+                    <p>Existence and Ulam–Hyers–Mittag-Leffler stability for a class of fractional differential equations with impulses</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1007/s40571-020-00305-3" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1007/s40571-019-00271-x" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions. Advances in the Theory of Nonlinear Analysis and its Applications, 4(1), 1–13.</a>
+                    <p>On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1007/s40571-019-00271-x" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2020/7279140" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). New existence results for a class of Hilfer fractional differential equations with nonlocal conditions. Journal of Function Spaces, 2020, 7279140.</a>
+                    <p>New existence results for a class of Hilfer fractional differential equations with nonlocal conditions</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2020/7279140" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1007/s40571-019-00271-x" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions. Advances in the Theory of Nonlinear Analysis and its Applications, 4(1), 1–13.</a>
+                    <p>On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1007/s40571-019-00271-x" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="publication-year">
+                <h2>2019 Publications</h2>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2019/6932483" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2019). Existence and Ulam–Hyers–Mittag-Leffler stability of solutions to a class of nonlinear fractional differential equations. Journal of Function Spaces, 2019, 6932483.</a>
+                    <p>Existence and Ulam–Hyers–Mittag-Leffler stability of solutions to a class of nonlinear fractional differential equations</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2019/6932483" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2019/7279140" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2019). New existence results for a class of Hilfer fractional differential equations with nonlocal conditions. Journal of Function Spaces, 2019, 7279140.</a>
+                    <p>New existence results for a class of Hilfer fractional differential equations with nonlocal conditions</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2019/7279140" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2019/5472879" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2019). Fractional differential equations with generalized fractional derivatives in the sense of Hilfer. Advances in the Theory of Nonlinear Analysis and its Applications, 3(4), 184–198.</a>
+                    <p>Fractional differential equations with generalized fractional derivatives in the sense of Hilfer</p>
+                   极客时间
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2019/5472879" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2019/3782946" target="_blank">Mohammed S. Abdo, &极客时间 Panchal, S. K. (2019). On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions. Advances in the Theory of Nonlinear Analysis and its Applications, 3(1), 1–13.</a>
+                    <p>On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2019/3782946" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2019/6429380" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2019). Existence and Ulam–Hyers–Mittag-Leffler stability for a class of fractional differential equations with impulses. Advances in the Theory of Nonlinear Analysis and its Applications, 3(3), 114–126.</a>
+                    <p>Existence and Ulam–Hyers–Mittag-Leffler stability for a class of fractional differential equations with impulses</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2019/6429380" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">极客时间 Cite</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="publication-year">
+                <h2>2018 Publications</h2>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1007/s40571-2018-0242-4" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2018). Existence and uniqueness of solutions for a class of fractional differential equations with nonlocal conditions. Advances in the Theory of Nonlinear Analysis and its Applications, 2(4), 173–185.</a>
+                    <p>Existence and uniqueness of solutions for a class of fractional differential equations with nonlocal conditions</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1007/s40571-2018-0242-4" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2018/1472859" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2018). On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions. Journal of Function Spaces, 2018, 1472859.</a>
+                    <p>On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions</p>
+                    <span class="publication-type">Journal</span>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2018/1472859" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://doi.org/10.1155/2018/9837265" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2018). Fractional differential equations with generalized fractional derivatives in the sense of Hilfer. Advances in the Theory of Nonlinear Analysis and its Applications, 2(3), 114–126.</a>
+                    <p>Fractional differential equations with generalized fractional derivatives in the sense of Hilfer</p>
+                    <span class="publication-type">Journal</极客时间>
+                    <div class="publication-links">
+                        <a href="https://doi.org/10.1155/2018/9837265" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="publication-year">
+                <h2>Conferences</h2>
+                <div class="publication-item">
+                    <a href="#" target="_blank">Mohammed S. Abdo. Nonlocal fractional integrodifferential equation in Banach spaces. National Conference on Recent Trends in Mathematics and its Applications, (UGC Care Listed), Dec. 2018.</a>
+                    <p>Nonlocal fractional integrodifferential equation in Banach spaces</p>
+                    <span class="publication-type">Conference Paper</span>
+                    <div class="publication-links">
+                        <a href="#" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="#" target="_blank">S.S. Redhwan, S.L. Shaikh, and Mohammed S. Abdo. On a study of some new results in fractional calculus through Sadik transform: National Conference on Recent Trends in Physics, Chemistry and Mathematics (RTPCM-2020), Our Heritage (UGC Care Listed), 68(12), (2020).</a>
+                    <p>New results in fractional calculus through Sadik transform</p>
+                    <span class="publication-type">Conference Paper</span>
+                    <div class="publication-links">
+                        <a href="#" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="#" target="_blank">Mohammed S. Abdo, AL-Kamarany Amood M., Suhail K.A., & Majam A. S. (2022). Vaccination-based Measles Outbreak Model with Fractional Dynamics, Scientific Workshop about Quality, Safety, and Efficacy of Vaccine, Hodeidah-Yemen, 19-20 March, (2023).</a>
+                    <p>Vaccination-based Measles Outbreak Model with Fractional Dynamics</p>
+                    <span class="publication-type">Conference Paper</span>
+                    <div class="publication-links">
+                        <a href="#" class="publication-link" target="_blank">View Publication</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="publication-year">
+                <h2>Preprints (arXiv)</h2>
+                <div class="publication-item">
+                    <a href="https://arxiv.org/abs/1909.13681" target="_blank">Mohammed S. Abdo, S.K. Panchal, and S.P. Bhairat. On existence of solution to nonlinear ψ-Hilfer Cauchy-type problem. preprint: arXiv, (2019). arXiv:1909.13681v1 math.GM</a>
+                    <p>On existence of solution to nonlinear ψ-Hilfer Cauchy-type problem</p>
+                    <span class="publication-type">Preprint</span>
+                    <div class="publication-links">
+                        <a href="https://arxiv.org/abs/1909.极客时间 13681" class="publication-link" target="_blank">View Preprint</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="https://arxiv.org/abs/1909.13680" target="_blank">Mohammed S. Abdo, S.K. Panchal, and S.P. Bhairat. Existence of solution for Hilfer fractional differential equations with boundary value conditions. preprint: arXiv, (2019). arXiv:1909.13680v1 math.GM</a>
+                    <p>Existence of solution for Hilfer fractional differential equations with boundary value conditions</p>
+                    <span class="publication-type">Preprint</span>
+                    <div class="publication-links">
+                        <a href="https://arxiv.org/abs/1909.13680" class="publication-link" target="_blank">View Preprint</a>
+                        <a href="#" class="publication-link">Cite</a>
+                    </div>
+                </div>
+                </div>
+            
+            <div class="publication-year">
+                <h2>Funded Research Projects</h2>
+                <div class="publication-item">
+                    <a href="#" target="_blank">The Deanship of Scientific Research, Imam Mohammad Ibn Saud Islamic University (IMSIU), Saudi Arabia, Grant No. (21-13-18-057).</a>
+                    <p>Research grant for scientific studies</p>
+                    <span class="publication-type">Research Grant</span>
+                    <div class="publication-links">
+                        <a href="#" class="publication-link" target="_blank">View Details</a>
+                    </div>
+                </div>
+                <div class="publication-item">
+                    <a href="#" target="_blank">The Deanship of Scientific Research, Imam Mohammad Ibn Saud Islamic University (IMSIU), Saudi Arabia, Grant No. (21-13-18-069).</a>
+                    <p>Research grant for scientific studies</p>
+                    <span class="publication-type">Research Grant</span>
+                    <div class="publication-links">
+                        <a href="#" class="publication-link" target="_blank">View Details</a>
+                    </div>
+                </div>
+                </div>
+        </section>
+        
+        <section class="card" id="education">
+            <h2 class="section-title">Education</h2>
+            <div class="info-item">
+                <h3>2016-2021: Ph.D. in Nonlinear Analysis in Applied Mathematics</h3>
+                <p>Department of Mathematics, Faculty of Science, Dr. Babasaheb Ambedkar Marathwada University, Aurangabad, Maharashtra, India</p>
+                <p><strong>Thesis Title:</strong> Studies in the Theory of Fractional Functional Differential Equations</p>
+                <p><strong>Supervisor:</strong> Professor Satish K. Panchal</p>
+            </div>
+            <div class="info-item">
+                <h3>2011-2015: Master s Degree in Mathematical Analysis</h3>
+                <p>Department of Mathematics, Faculty of Science, King Faisal University, Al-Ahsa, Saudi Arabia</p>
+                <p><strong>Thesis Title:</strong> Perturbed Iterative Processes in Banach Spaces</p>
+                <p><strong>Supervisor:</strong> Professor Ahmad Jamal Ibrahim</p>
+            </div>
+            <div class="info-item">
+                <h3>2001-2005: Bachelor s Degree in Mathematics</h3>
+                <p>Department of Mathematics, Faculty of Education, Hodeidah University, Hodeidah, Yemen</p>
+            </div>
+        </section>
+        
+        <section class="card" id="experience">
+            <h2 class="section-title">Work Experience</h2>
+            <div class="info-item">
+                <h3>04/2021 to Present</h3>
+                <p>Associate Professor, Mathematics Department, Hodeidah University, Yemen</p>
+            </极客时间>
+            <div class="info-item">
+                <h3>01/2019-01/2021</h3>
+                <p>Co-Supervisor at Dr. Babasaheb Ambedkar Marathwada University, Aurangabad, India</p>
+            </div>
+            <div class="info-item">
+                <h3>12/2013-12/2014</h3>
+                <p>Lecturer at King Faisal University, Al-Ahsa, Saudi Arabia</p>
+            </div>
+            <div class="info-item">
+                <h3>06/2005-10/2010</h3>
+                <p>Mathematics Lecturer, National University, Yemen</p>
+                <p>Mathematics Lecturer, Hodeidah University, Yemen</p>
+            </div>
+            
+            <h3 class="section-title" style="margin-top: 30px;">Teaching Experience</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <ul>
+                        <li>Calculus I & II (Undergraduate)</li>
+                        <li>Linear Algebra (Undergraduate)</li>
+                        <li>Differential Equations (Undergraduate)</li>
+                        <li>General Mathematics I & II (Undergraduate)</li>
+                        <li>Financial Mathematics (Undergraduate)</li>
+                    </ul>
+                </div>
+                <div class="info-item">
+                    <ul>
+                        <li>Mathematics I & II (Undergraduate)</li>
+                        <li>Operations Research (Undergraduate)</li>
+                        <li>Numerical Analysis I & II (Undergraduate)</li>
+                        <li>Ordinary Differential Equations (Undergraduate)</li>
+                        <li>Research Methods and Biostatistics</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card">
+            <h2 class="section-title">Editorial Roles</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3>Editor-in-Chief</h3>
+                    <ul>
+                        <li>Journal of Mathematical Analysis and Modeling (JMAM)</li>
+                        <li>Journal of Basic and Applied Science Research (AJOBAS)</li>
+                    </ul>
+                </div>
+                <div class="info-item">
+                    <h3>Executive Editor</h3>
+                    <ul>
+                        <li>Journal of Fractional Calculus and Nonlinear Systems (JFCNS)</li>
+                    </ul>
+                </div>
+                <div class="info-item">
+                    <h3>Academic Editor</h3>
+                    <ul>
+                        <li>Journal of Function Spaces (Scopus, ISI, Q1)</li>
+                        <li>Mathematical Problems in Engineering (Scopus, ISI, Q2)</li>
+                    </ul>
+                </div>
+                <div class="info-item">
+                    <h3>Editorial Board Member</h3>
+                    <ul>
+                        <li>PLOS ONE (Scopus, ISI, Q1)</li>
+                        <li>Journal of Advances in Applied and Computational Mathematics</li>
+                        <li>Mathematical Modeling and Numerical Simulation with Applications (MMNSA)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card" id="contact">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h4>Email</h4>
+                        <p><a href="mailto:msabdo@hoduniv.net.ye">msabdo@hoduniv.net.ye</a></p>
+                        <p><a href="mailto:msabdo1977@gmail.com">msabdo1977@gmail.com</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p><a href="tel:+967734988638">+967 734988638</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Address</h4>
+                        <p>Apartment 08, Jizan Street, Hodeidah, Yemen</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7775.834557933817!2d42.95289947415865!3d14.802447999999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTTCsDQ4JzA4LjgiTiA0MsKwNTcnMTMuMCJF!5e0!3m2!1sen!2sus!4v1717080000000!5m2!1sen!2sus&language=en" width="100%" height="300" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">Dr. Mohammed S. Abdo</div>
+            <p>Assistant to the President of Hodeidah University for Postgraduate Studies and Scientific Research</p>
+            <p>Hodeidah University, Yemen</p>
+            
+            <div class="footer-links">
+                <a href="#personal">Personal Information</a>
+                <a href="#education">Education</a>
+                <a href="#experience">Experience</a>
+                <a href="#publications">Publications</a>
+                <a href="#contact">Contact</a>
+            </div>
+            
+            <div class="social-icons">
+                <a href="mailto:msabdo@hoduniv.net.ye" target="_blank"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.researchgate.net/profile/Mohammed_Abdo12" target="_blank"><i class="fab fa-researchgate"></i></a>
+                <a href="https://scholar.google.com/citations?user=TU_NoDYAAAAJ&hl=en" target="_blank"><i class="fas fa-graduation-cap"></i></a>
+                <a href="https://www.linkedin.com/in/mohammed-s-abdo-335190199/?trk=opento_sprofile_details" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            
+            <div class="copyright">© 2025 Dr. Mohammed S. Abdo. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Header hide/show on scroll
+        let lastScrollTop = 0;
+        const header = document.getElementById('main-header');
+        
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Scroll down
+                header.classList.add('hidden');
+            } else {
+                // Scroll up
+                header.classList.remove('hidden');
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Current year for footer
+        document.querySelector('.copyright').innerHTML = `© ${new Date().getFullYear()} Dr. Mohammed S. Abdo. All rights reserved.`;
+        
+        // Profile picture upload and storage
+        const uploadBtn = document.getElementById('upload-btn');
+        const profileUpload = document.getElementById('profile-upload');
+        const profilePicture = document.getElementById('profile-picture');
+        const successMessage = document.getElementById('success-message');
+        const uploadContainer = document.getElementById('upload-container');
+        
+        // Check for saved image in localStorage
+        const savedImage = localStorage.getItem('profilePicture');
+        if (savedImage) {
+            profilePicture.src = savedImage;
+            // Hide upload button if image already exists
+            uploadContainer.classList.add('hidden');
+        }
+        
+        uploadBtn.addEventListener('click', () => {
+            profileUpload.click();
+        });
+        
+        profileUpload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    const imageData = event.target.result;
+                    profilePicture.src = imageData;
+                    
+                    // Save the image to localStorage
+                    localStorage.setItem('profilePicture', imageData);
+                    
+                    // Hide the upload button
+                    uploadContainer.classList.add('hidden');
+                    
+                    // Show success message
+                    successMessage.style.display = 'block';
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                    }, 3000);
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Set active nav link based on scroll position
+        const sections = document.querySelectorAll('section, .card');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Publication search functionality
+        const searchInput = document.getElementById('search-publications');
+        const publicationItems = document.querySelectorAll('.publication-item');
+        const publicationYears = document.querySelectorAll('.publication-year');
+        const publicationCount = document.getElementById('publication-count');
+        
+        // Set initial count
+        publicationCount.textContent = document.querySelectorAll('.publication-item').length;
+        
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase();
+            let visibleCount = 0;
+            
+            // First process each publication item
+            publicationItems.forEach(item => {
+                const text = item.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    item.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            // Then process each year section
+            publicationYears.forEach(yearSection => {
+                const itemsInYear = yearSection.querySelectorAll('.publication-item');
+                let hasVisibleItem = false;
+                
+                // Check if any items in this year are visible
+                itemsInYear.forEach(item => {
+                    if (item.style.display !== 'none') {
+                        hasVisibleItem = true;
+                    }
+                });
+                
+                // Also check the year header
+                const yearHeader = yearSection.querySelector('h2');
+                if (yearHeader) {
+                    const headerText = yearHeader.textContent.toLowerCase();
+                    if (headerText.includes(searchTerm)) {
+                        hasVisibleItem = true;
+                    }
+                }
+                
+                // Show/hide the entire year section
+                yearSection.style.display = hasVisibleItem ? 'block' : 'none';
+            });
+            
+            publicationCount.textContent = visibleCount;
+        });
+    </script>
+</body>
+</html>
