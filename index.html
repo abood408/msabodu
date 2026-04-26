@@ -512,6 +512,54 @@
             width: 100%;
         }
 
+        .opnform-wrapper {
+            max-width: 1120px;
+            width: 96%;
+            margin: 22px auto 0;
+            overflow: visible;
+        }
+
+        .opnform-iframe-box {
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #fff;
+            border: 1px solid rgba(52, 152, 219, 0.18);
+            box-shadow: 0 8px 24px rgba(44, 62, 80, 0.10);
+        }
+
+        .opnform-frame {
+            display: block;
+            width: 108.7%;
+            min-height: 760px;
+            height: 760px;
+            border: none;
+            border-radius: 16px;
+            background: #fff;
+            overflow: hidden;
+            transform: scale(0.92);
+            transform-origin: top left;
+        }
+
+        .opnform-success-message {
+            display: none;
+            margin: 16px 0 18px;
+            padding: 15px 18px;
+            border-radius: 12px;
+            background: #eafaf1;
+            color: #1f7a3a;
+            border: 1px solid rgba(39, 174, 96, 0.28);
+            font-weight: 700;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(39, 174, 96, 0.12);
+        }
+
+        .opnform-success-message.show {
+            display: block;
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+
         /* Responsive Design */
         @media (max-width: 992px) {
             .hero h1 {
@@ -556,6 +604,26 @@
             }
         }
 
+        @media (max-width: 768px) {
+            .opnform-wrapper {
+                max-width: 100%;
+                width: 100%;
+                padding: 12px;
+            }
+
+            .opnform-iframe-box {
+                height: 640px;
+            }
+
+            .opnform-frame {
+                width: 111.2%;
+                min-height: 800px;
+                height: 800px;
+                transform: scale(0.90);
+                transform-origin: top left;
+            }
+        }
+
         @media (max-width: 576px) {
             .hero {
                 padding: 70px 0;
@@ -597,89 +665,759 @@
         .card:nth-child(5) { animation-delay: 0.5s; }
         .card:nth-child(6) { animation-delay: 0.6s; }
         .card:nth-child(7) { animation-delay: 0.7s; }
-        
-        /* Upload Button */
-        .upload-btn {
-            display: inline-block;
-            background: var(--accent);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 30px;
-            cursor: pointer;
-            margin-top: 15px;
-            font-weight: 600;
-            transition: var(--transition);
-            border: none;
-            font-size: 1rem;
-        }
-        
-        .upload-btn:hover {
-            background: #c0392b;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
-        }
-        
-        .upload-container {
-            text-align: center;
-            margin-top: 20px;
-            transition: all 0.3s ease;
-        }
-        
-        /* Success message */
-        .success-message {
-            background-color: #4CAF50;
-            color: white;
-            text-align: center;
-            padding: 10px;
-            border-radius: 5px;
-            margin-top: 10px;
-            display: none;
+/* Empty profile image placeholder */
+        .profile-img.empty-photo {
+            background: rgba(255, 255, 255, 0.18);
+            border: 3px dashed rgba(255, 255, 255, 0.85);
         }
 
-        /* Publication search/filter */
-        .publication-search {
-            margin-bottom: 30px;
-            position: relative;
+        /* Publications download section */
+        .download-publications-box {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.10), rgba(44, 62, 80, 0.06));
+            border: 1px solid rgba(52, 152, 219, 0.18);
+            border-radius: 16px;
+            padding: 30px;
         }
 
-        .publication-search input {
-            width: 100%;
-            padding: 12px 20px;
+        .download-icon {
+            width: 78px;
+            height: 78px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 18px rgba(44, 62, 80, 0.22);
+            flex-shrink: 0;
+        }
+
+        .download-content h3 {
+            color: var(--primary);
+            font-size: 1.45rem;
+            margin-bottom: 8px;
+        }
+
+        .download-content p {
+            color: var(--gray);
+            margin-bottom: 18px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--accent), #c0392b);
+            color: white;
+            padding: 12px 24px;
             border-radius: 50px;
-            border: 1px solid #ddd;
+            font-weight: 700;
+            box-shadow: 0 6px 16px rgba(231, 76, 60, 0.25);
+            transition: var(--transition);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(231, 76, 60, 0.35);
+            color: white;
+        }
+
+
+
+        /* Contact Upload Form */
+        .contact-form-wrapper {
+            margin-top: 35px;
+            background: linear-gradient(135deg, rgba(52, 152, 219, 0.08), rgba(44, 62, 80, 0.06));
+            border: 1px solid rgba(52, 152, 219, 0.18);
+            border-radius: 18px;
+            padding: 28px;
+        }
+
+        .contact-form-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .contact-form-heading i {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            box-shadow: 0 4px 14px rgba(52, 152, 219, 0.25);
+        }
+
+        .contact-form-wrapper > p {
+            color: var(--gray);
+            margin-bottom: 22px;
+        }
+
+        .contact-form {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 0.98rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #dbe4ea;
+            border-radius: 12px;
+            padding: 13px 15px;
             font-size: 1rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            padding-left: 50px;
+            color: #333;
+            background: #fff;
+            transition: var(--transition);
+            outline: none;
         }
 
-        .publication-search i {
-            position: absolute;
-            left: 20px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--gray);
-            font-size: 1.2rem;
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.12);
         }
 
-        .publication-counter {
-            text-align: right;
+        .form-group textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .file-upload-note {
+            font-size: 0.88rem;
             color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .send-message-btn {
+            justify-self: start;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--accent), #c0392b);
+            color: white;
+            padding: 13px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 6px 16px rgba(231, 76, 60, 0.25);
+            transition: var(--transition);
+        }
+
+        .send-message-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(231, 76, 60, 0.35);
+        }
+
+        .form-service-note {
+            grid-column: 1 / -1;
             font-size: 0.9rem;
-            margin-top: 10px;
+            color: var(--gray);
+            background: rgba(255, 255, 255, 0.75);
+            border-left: 4px solid var(--secondary);
+            padding: 12px 14px;
+            border-radius: 10px;
         }
-        
-        /* Add new style for hidden upload container */
-        .upload-container.hidden {
+
+        .form-status {
+            grid-column: 1 / -1;
             display: none;
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-align: center;
+            animation: fadeIn 0.35s ease-out forwards;
         }
+
+        .form-status.success {
+            background: rgba(46, 204, 113, 0.12);
+            color: #1e8449;
+            border: 1px solid rgba(46, 204, 113, 0.35);
+        }
+
+        .form-status.error {
+            background: rgba(231, 76, 60, 0.12);
+            color: #c0392b;
+            border: 1px solid rgba(231, 76, 60, 0.35);
+        }
+
+        .send-message-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @media (max-width: 768px) {
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .download-publications-box {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+    
+
+        /* ===== PROFESSIONAL VISUAL REDESIGN OVERRIDES ===== */
+        :root {
+            --primary: #0f2747;
+            --secondary: #1c78d0;
+            --accent: #14b8a6;
+            --gold: #eab308;
+            --light: #f7fbff;
+            --dark: #0b1f38;
+            --gray: #66778a;
+            --border-radius: 24px;
+            --shadow: 0 18px 40px rgba(15, 39, 71, 0.10);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #243447;
+            background:
+                radial-gradient(circle at 0% 0%, rgba(28, 120, 208, 0.10), transparent 28%),
+                radial-gradient(circle at 100% 0%, rgba(20, 184, 166, 0.10), transparent 24%),
+                linear-gradient(180deg, #f5f8fc 0%, #eef3f9 100%);
+            padding-top: 92px;
+        }
+
+        .container {
+            width: min(92%, 1240px);
+            padding: 0 10px;
+        }
+
+        header {
+            background: rgba(15, 39, 71, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 14px 30px rgba(10, 25, 47, 0.18);
+        }
+
+        .header-container {
+            padding: 16px 0;
+        }
+
+        .profile-img {
+            width: 68px;
+            height: 68px;
+            border: 2px dashed rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: none;
+        }
+
+        .logo-text {
+            font-size: 1.35rem;
+            letter-spacing: 0.2px;
+        }
+
+        .nav-links {
+            gap: 10px;
+        }
+
+        .nav-links a {
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-size: 0.98rem;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+        }
+
+        .hero {
+            width: min(96%, 1300px);
+            margin: 18px auto 34px;
+            border-radius: 30px;
+            padding: 118px 0 108px;
+            box-shadow: 0 28px 60px rgba(15, 39, 71, 0.22);
+            background: linear-gradient(135deg, #0f2747 0%, #16497d 58%, #1c78d0 100%);
+        }
+
+        .hero::before {
+            background:
+                radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.16), transparent 16%),
+                radial-gradient(circle at 82% 30%, rgba(20, 184, 166, 0.20), transparent 18%),
+                linear-gradient(120deg, transparent 0 45%, rgba(255, 255, 255, 0.05) 45% 70%, transparent 70%);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            right: -70px;
+            bottom: -110px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            filter: blur(2px);
+        }
+
+        .hero-content {
+            max-width: 920px;
+            padding: 0 22px;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .hero p {
+            max-width: 860px;
+            font-size: 1.18rem;
+            line-height: 1.9;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            padding: 11px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(15, 39, 71, 0.08);
+            border-radius: 26px;
+            box-shadow: 0 18px 44px rgba(15, 39, 71, 0.10);
+            padding: 38px 36px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(6px);
+        }
+
+        .card::before {
+            top: 0;
+            left: 36px;
+            width: 138px;
+            height: 5px;
+            border-radius: 0 0 999px 999px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 24px 56px rgba(15, 39, 71, 0.13);
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(15, 39, 71, 0.09);
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            bottom: -1px;
+            width: 95px;
+            height: 4px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+
+        .contact-info,
+        .info-grid,
+        .website-icons {
+            gap: 20px;
+        }
+
+        .contact-item,
+        .info-item {
+            background: linear-gradient(180deg, #ffffff 0%, #f6f9fc 100%);
+            border: 1px solid rgba(15, 39, 71, 0.07);
+            border-radius: 20px;
+            box-shadow: 0 12px 24px rgba(15, 39, 71, 0.05);
+        }
+
+        .contact-item {
+            padding: 18px 20px;
+            align-items: flex-start;
+        }
+
+        .contact-item h4 {
+            color: var(--primary);
+            margin-bottom: 2px;
+            font-size: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            margin-right: 14px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--secondary), #3278d8 58%, var(--accent));
+            box-shadow: 0 12px 24px rgba(28, 120, 208, 0.22);
+        }
+
+        .info-item {
+            padding: 22px 22px;
+            border-left: none;
+        }
+
+        .info-item h3 {
+            font-size: 1.16rem;
+            color: var(--primary);
+        }
+
+        .info-item h3::after {
+            width: 44px;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+
+        .info-item p,
+        .info-item li,
+        .contact-item p {
+            color: #5d6b7c;
+        }
+
+        .info-item li {
+            padding-left: 1.35rem;
+        }
+
+        .info-item li::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            top: 0.72rem;
+            left: 0.18rem;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+        }
+
+        .website-icons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        }
+
+        .website-icon {
+            justify-content: flex-start;
+            gap: 10px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            color: var(--primary);
+            background: linear-gradient(180deg, #ffffff 0%, #f5f8fc 100%);
+            border: 1px solid rgba(15, 39, 71, 0.08);
+            box-shadow: 0 12px 24px rgba(15, 39, 71, 0.05);
+        }
+
+        .website-icon i {
+            margin-right: 0;
+            color: var(--secondary);
+        }
+
+        .website-icon:hover {
+            background: linear-gradient(135deg, #1c78d0 0%, #0f2747 100%);
+            color: #fff;
+            box-shadow: 0 18px 30px rgba(15, 39, 71, 0.16);
+        }
+
+        .website-icon:hover i {
+            color: #fff;
+        }
+
+        .download-publications-box {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            padding: 30px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(28, 120, 208, 0.08), rgba(20, 184, 166, 0.08));
+            border: 1px solid rgba(15, 39, 71, 0.08);
+            box-shadow: 0 14px 26px rgba(15, 39, 71, 0.06);
+        }
+
+        .download-icon {
+            width: 86px;
+            height: 86px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            background: linear-gradient(135deg, #0f2747 0%, #1c78d0 100%);
+            box-shadow: 0 16px 28px rgba(28, 120, 208, 0.24);
+        }
+
+        .download-content h3 {
+            color: var(--primary);
+            font-size: 1.35rem;
+            margin-bottom: 8px;
+        }
+
+        .download-content p {
+            color: #5d6b7c;
+            margin-bottom: 16px;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 22px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #1c78d0 0%, #0f2747 100%);
+            box-shadow: 0 14px 24px rgba(15, 39, 71, 0.18);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            color: #fff;
+            box-shadow: 0 18px 28px rgba(15, 39, 71, 0.24);
+        }
+
+        .opnform-wrapper {
+            width: 100%;
+            max-width: 100%;
+            margin-top: 22px;
+            padding: 26px;
+            border-radius: 24px;
+            background: linear-gradient(180deg, #f8fbff 0%, #f3f8fe 100%);
+            border: 1px solid rgba(15, 39, 71, 0.08);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        .contact-form-heading {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .contact-form-heading i {
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 18px;
+            color: #fff;
+            font-size: 1.35rem;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            box-shadow: 0 14px 24px rgba(28, 120, 208, 0.24);
+        }
+
+        .contact-form-heading h3 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+
+        .contact-form-heading p {
+            color: #5d6b7c;
+            margin: 0;
+        }
+
+        .opnform-success-message {
+            border-radius: 18px;
+            padding: 14px 18px;
+            text-align: left;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.12), rgba(22, 163, 74, 0.14));
+            border: 1px solid rgba(34, 197, 94, 0.20);
+            color: #166534;
+            box-shadow: 0 8px 18px rgba(34, 197, 94, 0.10);
+        }
+
+        .opnform-iframe-box {
+            padding: 14px;
+            border-radius: 22px;
+            background: #fff;
+            border: 1px solid rgba(15, 39, 71, 0.08);
+            box-shadow: 0 14px 30px rgba(15, 39, 71, 0.08);
+        }
+
+        #contact > div[style*="text-align: center"] {
+            margin-top: 26px !important;
+        }
+
+        #contact > div[style*="text-align: center"] iframe {
+            border-radius: 22px !important;
+            box-shadow: 0 14px 30px rgba(15, 39, 71, 0.10);
+        }
+
+        a {
+            color: #1a66b3;
+        }
+
+        a:hover {
+            color: var(--primary);
+        }
+
+        footer {
+            margin-top: 56px;
+            padding: 58px 0 26px;
+            background: linear-gradient(135deg, #0b1f38 0%, #10355e 55%, #1c78d0 100%);
+        }
+
+        footer::before {
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--secondary), var(--gold));
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            letter-spacing: 0.2px;
+            margin-bottom: 12px;
+        }
+
+        .footer-links {
+            gap: 12px;
+        }
+
+        .footer-links a {
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-links a:hover {
+            background: rgba(255, 255, 255, 0.16);
+            text-decoration: none;
+        }
+
+        .social-icons a {
+            background: rgba(255, 255, 255, 0.10);
+            backdrop-filter: blur(8px);
+        }
+
+        .social-icons a:hover {
+            background: #fff;
+        }
+
+        .copyright {
+            margin-top: 24px;
+            padding-top: 22px;
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.65rem;
+            }
+
+            .card {
+                padding: 32px 28px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 120px;
+            }
+
+            .header-container {
+                gap: 14px;
+            }
+
+            .nav-links {
+                justify-content: center;
+            }
+
+            .hero {
+                width: min(94%, 100%);
+                padding: 86px 0 78px;
+                border-radius: 24px;
+            }
+
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+
+            .hero p {
+                font-size: 1.02rem;
+            }
+
+            .card,
+            .opnform-wrapper {
+                padding: 24px 20px;
+            }
+
+            .download-publications-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .contact-form-heading {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo-text {
+                font-size: 1.1rem;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .section-title {
+                font-size: 1.45rem;
+            }
+
+            .website-icons {
+                grid-template-columns: 1fr;
+            }
+        }
+
     </style>
 </head>
 <body>
     <header id="main-header">
         <div class="container header-container">
             <div class="logo">
-                <div class="profile-img">
-                    <img id="profile-picture" src="data:image/svg+xml;utf8,<svg xmlns= http://www.w3.org/2000/svg  width= 100  height= 100  viewBox= 0 0 100 100 ><rect width= 100  height= 100  fill= %233498db /><text x= 50%  y= 50%  dominant-baseline= middle  text-anchor= middle  font-size= 40  fill= white >MSA</text></svg>" alt="Dr. Mohammed S. Abdo">
+                <div class="profile-img empty-photo" title="Add profile picture here">
+                    <!-- Add your profile picture manually here, for example:
+                    <img src="profile.jpg" alt="Dr. Mohammed S. Abdo">
+                    -->
                 </div>
                 <div class="logo-text">Dr. Mohammed S. Abdo</div>
             </div>
@@ -764,14 +1502,6 @@
                     <p>Mathematical analysis; Functional analysis; Nonlinear analysis; Differential equations; Fractional differential equations; Fractional calculus; Fixed point theory; Topology; Fuzzy mathematics.</p>
                 </div>
             </div>
-            
-            <div class="upload-container" id="upload-container">
-                <button class="upload-btn" id="upload-btn">
-                    <i class="fas fa-upload"></i> Upload Profile Picture
-                </button>
-                <input type="file" id="profile-upload" accept="image/*" style="display: none;">
-                <div class="success-message" id="success-message">Your picture has been updated successfully! The image will remain even after refreshing the page</div>
-            </div>
         </section>
         
         <section class="card">
@@ -799,695 +1529,17 @@
         </section>
         
         <section class="card" id="publications">
-            <h2 class="section-title">Publications List</h2>
-            
-            <div class="publication-search">
-                <i class="fas fa-search"></i>
-                <input type="text" id="search-publications" placeholder="Search publications by title, year, or keyword...">
-                <div class="publication-counter">Total Publications: <span id="publication-count">160</span></div>
-            </div>
-            
-            <div class="publication-year">
-                <h2>2025 Publications</h2>
-                <div class="publication-item">
-                    <a href="https://example.com/publication1" target="_blank">Lachouri, A., Mohammed S. Abdo, & Ardjouni, A. (2025). On a class of system of generalized neutral hyperbolic partial fractional differential equations. Nonlinear Studies, 31(1).</a>
-                    <p>Theoretical study on systems of generalized neutral hyperbolic partial fractional differential equations</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://example.com/publication1" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.chaos.2020.109867" target="_blank">.</a>
-                    <p>New error estimate for a finite difference scheme for a fractional transport-advection equation with a zero-order term</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.aej.2024.10.002" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.aej.2024.10.002" target="_blank">Mehri, Allaoua, Hakima Bouhadjera, Mohammed S. Abdo, Najla Alghamdi, and Sahar Ahmed Idris. "A new error estimate of a finite difference scheme for a fractional transport-advection equation with zero order term." Alexandria Engineering Journal 110 (2025): 186-192.</a>
-                    <p>New error estimate for a finite difference scheme for a fractional transport-advection equation with a zero-order term</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.aej.2024.10.002" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.compbiomed.2025.110514" target="_blank">Mohammed S. Abdo, Najla Alghamdi, Hadeel Z. Alzumi, Wafa Shammakh, (2025). Fractional-order modeling of tuberculosis and diabetes mellitus co-existence dynamics, Computers in Biology and Medicine, 195, 2025, 110514</a>
-                    <p>Fractional-order modeling of the co-existence dynamics of tuberculosis and diabetes mellitus</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.compbiomed.2025.110514" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1038/s41598-024-81791-3" target="_blank">Aslam, M. W., Zafar, A. A., Aslam, M. N., Bhatti, A. A., Hussain, T., Iqbal, M., & Mohammed S. Abdo (2025). Particle swarm optimization based analysis to unlocking the neutrino mass puzzle using flavor symmetry. Scientific Reports, 15(1), 5129.</a>
-                    <p>Particle swarm optimization-based analysis for unlocking the neutrino mass puzzle using flavor symmetry</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1038/s41598-024-81791-3" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/jofs/5543527" target="_blank">Hakima B., Mohammed S. Abdo, Hadeel Z. A., Wafa S.  Some Results of Fixed Points in Complete b-Metric-Like Space With Application. Journal of Function Spaces, 2025(1):1-13</a>
-                    <p>Results on fixed points in complete b-metric-like spaces with applications</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/jofs/5543527" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.3390/math13071113" target="_blank">Meraa A., Mohammed S. Abdo, Najla A. and Muath A. (2025) Analyzing Coupled Delayed Fractional Systems: Theoretical Insights and Numerical Approaches. Mathematics, 13(7), 1113</a>
-                    <p>Analysis of coupled delayed fractional systems with theoretical and numerical approaches</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.3390/math13071113" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.37256/cm.6220256396" target="_blank">Neamah, M. K., Ibrahim, A., Aljaaidi, T. A., Mohammed S. Abdo (2025). (k, g)-Fractional Integral Hermite-Hadamard Type Inequalities Involving Convex and Symmetric Functions. Contemporary Mathematics, 6(2), 1551-1577.</a>
-                    <p>(k, g)-Fractional integral Hermite-Hadamard type inequalities involving convex and symmetric functions</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.37256/cm.6220256396" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.37256/cm.6220256394" target="_blank">Neamah, M. K., Ibrahim, A., Aljaaidi, T. A., Mohammed S. Abdo (2025). Grüss-Type Inequalities Involving Bounds Constant via Analytic Kernel Fractional Integral. Contemporary Mathematics, 6(2), 2004-2026.</a>
-                    <p>Grüss-type inequalities involving bounds constant via analytic kernel fractional integral</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.37256/cm.6220256394" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/cmm4/9946126" target="_blank">Abdulwasaa, M. A., Salah, E. Y., Mohammed S. Abdo, Sontakke, B., Ahmed Idris, S., Al-Kamarany, M. A. (2025). A Detailed Study of ABC‐Type Fractal–Fractional Dynamical Model of HIV/AIDS. Computational and Mathematical Methods, 2025(1), 9946126.</a>
-                    <p>Detailed study of ABC-type fractal-fractional dynamical model of HIV/AIDS</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/cmm4/9946126" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
+            <h2 class="section-title">Publications</h2>
+            <div class="download-publications-box">
+                <div class="download-icon"><i class="fas fa-file-word"></i></div>
+                <div class="download-content">
+                    <h3>Complete Publications File</h3>
+                    <p>Download the full list of publications as a Microsoft Word document.</p>
+                    <a class="download-btn" href="data:application/vnd.openxmlformats-officedocument.wordprocessingml.document;base64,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" download="LIST OF PUBLICATIONS.docx">
+                        <i class="fas fa-download"></i> Download Publications File
+                    </a>
                 </div>
             </div>
-            
-            <div class="publication-year">
-                <h2>2024 Publications</h2>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.aej.2023.12.036" target="_blank">Benzahi, A., Abada, N., Arar, N., Idris, S. A., Mohammed S. Abdo & Shatanawi, W. Caputo-Fabrizio type fractional differential equations with non-instantaneous impulses: Existence and stability results. Alexandria Engineering Journal, 87, (2024), 186-200.</a>
-                    <p>Caputo-Fabrizio type fractional differential equations with non-instantaneous impulses: Existence and stability results</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.aej.2023.12.036" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.heliyon.2024.e25440" target="_blank">Abdulwasaa, M. A., Kawale, S. V., Mohammed S. Abdo., Albalwi, M. D., Shah, K., Abdalla, B., & Abdeljawad, T. (2024). Statistical and computational analysis for corruption and poverty model using Caputo-type fractional differential equations. Heliyon. 10 (2024) e25440</a>
-                    <p>Statistical and computational analysis for corruption and poverty model using Caputo-type fractional differential equations</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.heliyon.2024.e25440" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="#" target="_blank">Lachouri, A., Mohammed S. Abdo & Ardjouni, A. (2024). On a class of system of generalized neutral hyperbolic partial fractional differential equations. Nonlinear Studies, 31(1), 61-75.</a>
-                    <p>On a class of system of generalized neutral hyperbolic partial fractional differential equations</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="#" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2024/1958622" target="_blank">Esam Y. Salah,Bhausaheb Sontakke,Mohammed S. Abdo,Wasfi Shatanawi,Kamaleldin Abodayeh,and M. Daher Albalwi, Conformable Fractional-Order Modeling and Analysis of HIV/AIDS Transmission Dynamics, International Journal of Differential Equations, Volume 2024 | Article ID 1958622</a>
-                    <p>Conformable fractional-order modeling and analysis of HIV/AIDS transmission dynamics</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2024/1958622" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.padiff.2024.100721" target="_blank">Mehri, A., Bouhadjera, H., Mohammed S. Abdo,  Alzumi, H. Z., & Shammakh, W. (2024). Finite element method for fractional order parabolic obstacle problem with nonlinear source term. Partial Differential Equations in Applied Mathematics, 10, 100721.</a>
-                    <p>Finite element method for fractional order parabolic obstacle problem with nonlinear source term</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.padiff.2024.100721" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2024/2274198" target="_blank">Mohammed S. Abdo, Idris, S. A., Albalwi, M. D., & Idris, T. A. (2024). Study of Hybrid Problems under Exponential Type Fractional‐Order Derivatives. Journal of Mathematics, 2024(1), 2274198.</a>
-                    <p>Study of hybrid problems under exponential type fractional-order derivatives</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2024/2274198" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.jksus.2024.103352" target="_blank">Sadek, L., Baleanu, D., Mohammed S. Abdo & Shatanawi, W. (2024). Introducing novel Θ-fractional operators: Advances in fractional calculus. Journal of King Saud University-Science, Volume 36, Issue 9, October 2024, 103352.</a>
-                    <p>Introducing novel Θ-fractional operators: Advances in fractional calculus</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.jksus.2024.103352" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.37256/cm.5420245366" target="_blank">Neamah, M. K., Ibrahim, A., Aljaaidi, T. A., & Mohammed S. Abdo (2024). Certain Weighted Fractional Integral Inequalities Involving Convex Functions. Contemporary Mathematics, 5863-5880.</a>
-                    <p>Certain weighted fractional integral inequalities involving convex functions</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.37256/cm.5420245366" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="publication-year">
-                <h2>2023 Publications</h2>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2023/8316373" target="_blank">Leila Ait kaki, Nouria Arar, Mohammed S. Abdo,and M. Daher Albalwi, Existence of a Generalized Solution for the Fractional Contact Problem," Journal of Mathematics (Scopus, ISI, Q1, IF=1.55), vol. 2023, Article ID 8316373, 12 pages, 2023.</a>
-                    <p>Existence of a generalized solution for the fractional contact problem</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2023/8316373" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="#" target="_blank">Hojjat Afshari, Mohammed S. Abdo , M. N. Sahlan, Some New Existence Results For Boundary Value Problems Involving Ψ-Caputo Fractional Derivative, TWMS Journal of Applied and Engineering Mathematics (Scopus, Q2), 13(1), 246-255, 2023.</a>
-                    <p>New existence results for boundary value problems involving Ψ-Caputo fractional derivative</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="#" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2023/8788970" target="_blank">Al-Humaiqani, A., Mohammed S. Abdo, Albalwi, M. D., & El-Dessoky, M. M. (2023). On the New Conformable Double Laplace Transform with Application. Journal of Mathematics, 2023, 8788970.</a>
-                    <p>Study on the new conformable double Laplace transform and its application</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2023/8788970" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2023/3449339" target="_blank">Mohammed S. Abdo, Al-Kamarany, A. M., & Qasem, M. A. M. (2023). New Results on Local Fractional Sumudu Transform Method for Local Fractional Partial Differential Equations. Journal of Function Spaces, 2023, 3449339.</a>
-                    <p>New results on local fractional Sumudu transform method for local fractional partial differential equations</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2023/3449339" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2023/9950570" target="_blank">Salah, E. Y., Mohammed S. Abdo, Sontakke, B., Idris, S. A., & Albalwi, M. D. (2023). A Numerical Approach for Solving a Two-Dimensional Time-Fractional Order Equation with a Variable Coefficient. Journal of Mathematics, 2023, 9950570.</a>
-                    <p>Numerical approach for solving a two-dimensional time-fractional order equation with a variable coefficient</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2023/9950570" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.3390/fractalfract7070549" target="_blank">Mohammed S. Abdo, Al-Kamarany, A. M., El-Dessoky, M. M., & Qasem, M. A. M. (2023). Solving Time-Fractional Third-Order Korteweg–de Vries Equation Using the Local Fractional Series Expansion Method. Fractal and Fractional, 7(7), 549.</a>
-                    <p>Solving time-fractional third-order Korteweg–de Vries equation using the local fractional series expansion method</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.3390/fractalfract7070549" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1007/s40571-022-00569-z" target="_blank">Abdellatif, B., Naas, A., Maamar, B., & Mohammed S. Abdo. (2023). Analysis of a fractional boundary value problem involving Riesz-Caputo fractional derivative. Advances in the Theory of Nonlinear Analysis and its Applications, 6(1), 14–27.</a>
-                    <p>Analysis of a fractional boundary value problem involving Riesz-Caputo fractional derivative</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1007/s40571-022-00569-z" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.jksus.2023.102711" target="_blank">Al-Kamarany, A. M., Mohammed S. Abdo, Qasem, M. A. M., & Jarad, F. (2023). Qualitative analysis of a fractional-order model of hepatitis B virus. Journal of King Saud University - Science, 35(3), 102711.</a>
-                    <p>Qualitative analysis of a fractional-order model of hepatitis B virus</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.jksus.2023.102711" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2023/9721703" target="_blank">Almalahi, M. A., Mohammed S. Abdo, & Albalwi, M. D. (2023). Fixed Point Theory for Some New Iterative Methods in the Sense of Generalized (α, β)-Contractive Mapping. Journal of Function Spaces, 2023, 9721703.</a>
-                    <p>Fixed point theory for some new iterative methods in the sense of generalized (α, β)-contractive mapping</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2023/9721703" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.3390/fractalfract7040330" target="_blank">Mohammed S. Abdo, Al-Kamarany, A. M., & Qasem, M. A. M. (2023). A Numerical Study for Solving the Fractional-Order Coupled Viscoelastic Fluid Flow Model in Pipes. Fractal and Fractional, 7(4), 330.</a>
-                    <p>Numerical study for solving the fractional-order coupled viscoelastic fluid flow model in pipes</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.3390/fractalfract7040330" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2023/7989932" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Albalwi, M. D. (2023). Application of Fractional Calculus in Analyzing a Dynamical Model of Coronavirus Disease (COVID-19). Journal of Function Spaces, 2023, 7989932.</a>
-                    <p>Application of fractional calculus in analyzing a dynamical model of Coronavirus Disease (COVID-19)</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2023/7989932" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.jksus.2023.102604" target="_blank">Sadeq, L., Mohammed S. Abdo, & Shatanawi, W. (2023). Fractional-order mathematical model of the impact of fear in the spread of malware attacks. Journal of King Saud University - Science, 35(2), 102604.</a>
-                    <p>Fractional-order mathematical model of the impact of fear in the spread of malware attacks</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.jksus.2023.102604" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2023/6007469" target="_blank">Abdulwasaa, M. A., Salah, E. Y., Mohammed S. Abdo, Abdeljawad, T., & Albalwi, M. D. (2023). Stability Analysis of a Coupled System of Fractional Order in the Context of a New Fractional Operator. Computational and Mathematical Methods, 2023, 6007469.</a>
-                    <p>Stability analysis of a coupled system of fractional order in the context of a new fractional operator</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2023/6007469" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1007/s11075-022-01452-y" target="_blank">Mohammed S. Abdo, Al-Kamarany, A. M., & Qasem, M. A. M. (2023). A new approach for solving fractional coupled Navier–Stokes equations via a local fractional operator. Numerical Algorithms, 92(1), 185–198.</a>
-                    <p>New approach for solving fractional coupled Navier–Stokes equations via a local fractional operator</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1007/s11075-022-01452-y" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.3390/math11010156" target="_blank">Al-Kamarany, A. M., Mohammed S. Abdo, & Qasem, M. A. M. (2023). Solution of Local Fractional Coupled Navier–Stokes Equations by Using Local Fractional Laplace Variational Iteration Method. Mathematics, 11(1), 156.</a>
-                    <p>Solution of local fractional coupled Navier–Stokes equations by using local fractional Laplace variational iteration method</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.3390/math11010156" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.jksus.2022.102434" target="_blank">Qasem, M. A. M., Mohammed S. Abdo, & Al-Kamarany, A. M. (2023). Applications of the New Local Fractional Sumudu Decomposition Method for Solving Local Fractional Heat Transfer Equations. Journal of King Saud University - Science, 35(1), 102434.</a>
-                    <p>Applications of the new local fractional Sumudu decomposition method for solving local fractional heat transfer equations</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.jksus.2022.102434" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="publication-year">
-                <h2>2022 Publications</h2>
-                <div class="publication-item">
-                    <a href="#" target="_blank">A.M. Saeed, M.A. Almalahi, and Mohammed S. Abdo. Explicit iteration and unique solution for ϕ-Hilfer type fractional Langevin equations. AIMS Mathematics (Scopus, ISI, Q2, IF=2.1), 7(3), (2022), 3456-3476.</a>
-                    <p>Explicit iteration and unique solution for ϕ-Hilfer type fractional Langevin equations</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="#" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.31197/atnaa.927938" target="_blank">B. Abdellatif, A. Naas, B. Maamar, and  Mohammed S Abdo.  Analysis of a fractional boundary value problem involving Riesz-Caputo fractional derivative.  Advances in the Theory of Nonlinear Analysis and its Application (Scopus, IF=0.8),  6( 1), (2022), 14 – 27.</a>
-                    <p>Analysis of a fractional boundary value problem involving Riesz-Caputo fractional derivative</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.31197/atnaa.927938" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2022/9431804" target="_blank">Qasem, M. A. M., Mohammed S. Abdo, & Al-Kamarany, A. M. (2022). Applying the Local Fractional Natural Transform Method to the Local Fractional Tricomi Equation. Journal of Function Spaces, 2022, 9431804.</a>
-                    <p>Applying the local fractional natural transform method to the local fractional Tricomi equation</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2022/9431804" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1007/s11075-021-01255-y" target="_blank">Abdo, M. S., Qasem, M. A. M., Al-Kamarany, A. M., Baleanu, D., & Al-Hammami, S. A. A. (2022). A New Approach for Solving Linear and Nonlinear Local Fractional Volterra Integral Equations of the Second Kind. Numerical Algorithms, 89(4), 1845–1862.</a>
-                    <p>New approach for solving linear and nonlinear local fractional Volterra integral equations of the second kind</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1007/s11075-021-01255-y" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2022/6890250" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Al-Hammami, S. A. A. (2022). Solving Local Fractional Initial Value Problems Using the Local Fractional Sumudu Adomian Decomposition Method. Journal of Function Spaces, 2022, 6890250.</a>
-                    <p>Solving local fractional initial value problems using the local fractional Sumudu Adomian decomposition method</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2022/6890250" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.3390/math10030327" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Baleanu, D. (2022). Existence of Solutions for Nonlinear Local Fractional Volterra Integral Equations of the First Kind. Mathematics, 10(3), 327.</a>
-                    <p>Existence of solutions for nonlinear local fractional Volterra integral equations of the first kind</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.3390/math10030327" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.jksus.2021.101851" target="_blank">Al-Kamarany, A. M., Mohammed S. Abdo, Qasem, M. A. M., & Jarad, F. (2022). Applications of Local Fractional Derivatives and Local Fractional Integral Operators. Journal of King Saud University - Science, 34(3), 101851.</a>
-                    <p>Applications of local fractional derivatives and local fractional integral operators</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.jksus.2021.101851" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.3390/fractalfract6010022" target="_blank">Al-Kamarany, A. M., Mohammed S. Abdo, & Qasem, M. A. M. (2022). Local Fractional Diffusion Equation by Using Local Fractional Integral Transforms. Fractal and Fractional, 6(1), 22.</a>
-                    <p>Local fractional diffusion equation by using local fractional integral transforms</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.3390/fractalfract6010022" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="publication-year">
-                <h2>2021 Publications</h2>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1007/s12215-020-00484-8" target="_blank">M.A. Almalahi, Mohammed S. Abdo, and S.K. Panchal. Existence and Ulam–Hyers–Mittag-Leffler stability results of ψ-Hilfer nonlocal Cauchy problem.  Rendiconti del Circolo Matematico di Palermo Series 2 (Scopus, ISI, Q2, IF=0.5), 70,  (2021), 57–77.</a>
-                    <p>Existence and Ulam–Hyers–Mittag-Leffler stability results of ψ-Hilfer nonlocal Cauchy problem</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1007/s12215-020-00484-8" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.rinp.2020.103702" target="_blank">M.A. Abdulwasaa, Mohammed S Abdo, K. Shah, T.A. Nofal, S.K. Panchal, S.V.  Kawale, and A.H.  Abdel-Aty. Fractal-fractional  mathematical  modeling and forecasting of new cases and deaths of COVID-19 epidemic outbreaks in India. Results in Physics (Scopus, ISI, Q1, IF=3.5),  20, (2021), 103702.</a>
-                    <p>Fractal-fractional mathematical modeling and forecasting of COVID-19 epidemic outbreaks in India</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.rinp.2020.103702" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2021/6647192" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Baleanu, D. (2021). Existence and Uniqueness of the Solution for a Class of Coupled Systems of Local Fractional Caputo-Fabrizio Differential Equations. Journal of Function Spaces, 2021, 6647192.</a>
-                    <p>Existence and uniqueness of the solution for a class of coupled systems of local fractional Caputo-Fabrizio differential equations</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2021/6647192" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1016/j.jksus.2021.101416" target="_blank">Al-Kamarany, A. M., Mohammed S. Abdo, Qasem, M. A. M., & Jarad, F. (2021). New Applications of Local Fractional Laplace Variational Iteration Method to Local Fractional Heat Transfer Equations. Journal of King Saud University - Science, 33(7), 101416.</a>
-                    <p>New applications of local fractional Laplace variational iteration method to local fractional heat transfer equations</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1016/j.jksus.2021.101416" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2021/5526017" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Al-Hammami, S. A. A. (2021). A Study of Local Fractional Differential Equations Using Local Fractional Integral Transforms. Journal of Function Spaces, 2021, 5526017.</a>
-                    <p>Study of local fractional differential equations using local fractional integral transforms</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2021/5526017" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2021/6620573" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Abdeljawad, T. (2021). Applications of the Local Fractional Sumudu Transform for Solving Local Fractional Differential Equations. Journal of Function Spaces, 2021, 6620573.</a>
-                    <p>Applications of the local fractional Sumudu transform for solving local fractional differential equations</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2021/6620573" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2021/5526017" target="_blank">Mohammed S. Abdo, Qasem, M. A. M., Al-Kamarany, A. M., & Al-Hammami, S. A. A. (2021). A Study of Local Fractional Differential Equations Using Local Fractional Integral Transforms. Journal of Function Spaces, 2021, 5526017.</a>
-                    <p>Study of local fractional differential equations using local fractional integral transforms</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2021/5526017" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-year">
-                <h2>2020 Publications</h2>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2020/6932483" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). Existence and Ulam–Hyers–Mittag-Leffler stability of solutions to a class of nonlinear fractional differential equations. Journal of Function Spaces, 2020, 6932483.</a>
-                    <p>Existence and Ulam–Hyers–Mittag-Leffler stability of solutions to a class of nonlinear fractional differential equations</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2020/6932483" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1007/s40571-020-00366-4" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). Fractional differential equations with generalized fractional derivatives in the sense of Hilfer. Advances in the Theory of Nonlinear Analysis and its Applications, 4(4), 184–198.</a>
-                    <p>Fractional differential equations with generalized fractional derivatives in the sense of Hilfer</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1007/s40571-020-00366-4" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2020/2650893" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). On the existence and uniqueness of solutions for a class of fractional differential equations involving Hilfer-Katugampola fractional derivative. Journal of Function Spaces, 2020, 2650893.</a>
-                    <p>On the existence and uniqueness of solutions for a class of fractional differential equations involving Hilfer-Katugampola fractional derivative</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2020/2650893" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1007/s40571-020-00305-3" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). Existence and Ulam–Hyers–Mittag-Leffler stability for a class of fractional differential equations with impulses. Advances in the Theory of Nonlinear Analysis and its Applications, 4(3), 114–126.</a>
-                    <p>Existence and Ulam–Hyers–Mittag-Leffler stability for a class of fractional differential equations with impulses</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1007/s40571-020-00305-3" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1007/s40571-019-00271-x" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions. Advances in the Theory of Nonlinear Analysis and its Applications, 4(1), 1–13.</a>
-                    <p>On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1007/s40571-019-00271-x" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2020/7279140" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). New existence results for a class of Hilfer fractional differential equations with nonlocal conditions. Journal of Function Spaces, 2020, 7279140.</a>
-                    <p>New existence results for a class of Hilfer fractional differential equations with nonlocal conditions</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2020/7279140" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1007/s40571-019-00271-x" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2020). On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions. Advances in the Theory of Nonlinear Analysis and its Applications, 4(1), 1–13.</a>
-                    <p>On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1007/s40571-019-00271-x" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-year">
-                <h2>2019 Publications</h2>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2019/6932483" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2019). Existence and Ulam–Hyers–Mittag-Leffler stability of solutions to a class of nonlinear fractional differential equations. Journal of Function Spaces, 2019, 6932483.</a>
-                    <p>Existence and Ulam–Hyers–Mittag-Leffler stability of solutions to a class of nonlinear fractional differential equations</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2019/6932483" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2019/7279140" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2019). New existence results for a class of Hilfer fractional differential equations with nonlocal conditions. Journal of Function Spaces, 2019, 7279140.</a>
-                    <p>New existence results for a class of Hilfer fractional differential equations with nonlocal conditions</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2019/7279140" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2019/5472879" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2019). Fractional differential equations with generalized fractional derivatives in the sense of Hilfer. Advances in the Theory of Nonlinear Analysis and its Applications, 3(4), 184–198.</a>
-                    <p>Fractional differential equations with generalized fractional derivatives in the sense of Hilfer</p>
-                   极客时间
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2019/5472879" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2019/3782946" target="_blank">Mohammed S. Abdo, &极客时间 Panchal, S. K. (2019). On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions. Advances in the Theory of Nonlinear Analysis and its Applications, 3(1), 1–13.</a>
-                    <p>On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2019/3782946" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2019/6429380" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2019). Existence and Ulam–Hyers–Mittag-Leffler stability for a class of fractional differential equations with impulses. Advances in the Theory of Nonlinear Analysis and its Applications, 3(3), 114–126.</a>
-                    <p>Existence and Ulam–Hyers–Mittag-Leffler stability for a class of fractional differential equations with impulses</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2019/6429380" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">极客时间 Cite</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-year">
-                <h2>2018 Publications</h2>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1007/s40571-2018-0242-4" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2018). Existence and uniqueness of solutions for a class of fractional differential equations with nonlocal conditions. Advances in the Theory of Nonlinear Analysis and its Applications, 2(4), 173–185.</a>
-                    <p>Existence and uniqueness of solutions for a class of fractional differential equations with nonlocal conditions</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1007/s40571-2018-0242-4" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2018/1472859" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2018). On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions. Journal of Function Spaces, 2018, 1472859.</a>
-                    <p>On the existence and uniqueness of solutions for a class of fractional differential equations with integral boundary conditions</p>
-                    <span class="publication-type">Journal</span>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2018/1472859" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://doi.org/10.1155/2018/9837265" target="_blank">Mohammed S. Abdo, & Panchal, S. K. (2018). Fractional differential equations with generalized fractional derivatives in the sense of Hilfer. Advances in the Theory of Nonlinear Analysis and its Applications, 2(3), 114–126.</a>
-                    <p>Fractional differential equations with generalized fractional derivatives in the sense of Hilfer</p>
-                    <span class="publication-type">Journal</极客时间>
-                    <div class="publication-links">
-                        <a href="https://doi.org/10.1155/2018/9837265" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="publication-year">
-                <h2>Conferences</h2>
-                <div class="publication-item">
-                    <a href="#" target="_blank">Mohammed S. Abdo. Nonlocal fractional integrodifferential equation in Banach spaces. National Conference on Recent Trends in Mathematics and its Applications, (UGC Care Listed), Dec. 2018.</a>
-                    <p>Nonlocal fractional integrodifferential equation in Banach spaces</p>
-                    <span class="publication-type">Conference Paper</span>
-                    <div class="publication-links">
-                        <a href="#" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="#" target="_blank">S.S. Redhwan, S.L. Shaikh, and Mohammed S. Abdo. On a study of some new results in fractional calculus through Sadik transform: National Conference on Recent Trends in Physics, Chemistry and Mathematics (RTPCM-2020), Our Heritage (UGC Care Listed), 68(12), (2020).</a>
-                    <p>New results in fractional calculus through Sadik transform</p>
-                    <span class="publication-type">Conference Paper</span>
-                    <div class="publication-links">
-                        <a href="#" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="#" target="_blank">Mohammed S. Abdo, AL-Kamarany Amood M., Suhail K.A., & Majam A. S. (2022). Vaccination-based Measles Outbreak Model with Fractional Dynamics, Scientific Workshop about Quality, Safety, and Efficacy of Vaccine, Hodeidah-Yemen, 19-20 March, (2023).</a>
-                    <p>Vaccination-based Measles Outbreak Model with Fractional Dynamics</p>
-                    <span class="publication-type">Conference Paper</span>
-                    <div class="publication-links">
-                        <a href="#" class="publication-link" target="_blank">View Publication</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="publication-year">
-                <h2>Preprints (arXiv)</h2>
-                <div class="publication-item">
-                    <a href="https://arxiv.org/abs/1909.13681" target="_blank">Mohammed S. Abdo, S.K. Panchal, and S.P. Bhairat. On existence of solution to nonlinear ψ-Hilfer Cauchy-type problem. preprint: arXiv, (2019). arXiv:1909.13681v1 math.GM</a>
-                    <p>On existence of solution to nonlinear ψ-Hilfer Cauchy-type problem</p>
-                    <span class="publication-type">Preprint</span>
-                    <div class="publication-links">
-                        <a href="https://arxiv.org/abs/1909.极客时间 13681" class="publication-link" target="_blank">View Preprint</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="https://arxiv.org/abs/1909.13680" target="_blank">Mohammed S. Abdo, S.K. Panchal, and S.P. Bhairat. Existence of solution for Hilfer fractional differential equations with boundary value conditions. preprint: arXiv, (2019). arXiv:1909.13680v1 math.GM</a>
-                    <p>Existence of solution for Hilfer fractional differential equations with boundary value conditions</p>
-                    <span class="publication-type">Preprint</span>
-                    <div class="publication-links">
-                        <a href="https://arxiv.org/abs/1909.13680" class="publication-link" target="_blank">View Preprint</a>
-                        <a href="#" class="publication-link">Cite</a>
-                    </div>
-                </div>
-                </div>
-            
-            <div class="publication-year">
-                <h2>Funded Research Projects</h2>
-                <div class="publication-item">
-                    <a href="#" target="_blank">The Deanship of Scientific Research, Imam Mohammad Ibn Saud Islamic University (IMSIU), Saudi Arabia, Grant No. (21-13-18-057).</a>
-                    <p>Research grant for scientific studies</p>
-                    <span class="publication-type">Research Grant</span>
-                    <div class="publication-links">
-                        <a href="#" class="publication-link" target="_blank">View Details</a>
-                    </div>
-                </div>
-                <div class="publication-item">
-                    <a href="#" target="_blank">The Deanship of Scientific Research, Imam Mohammad Ibn Saud Islamic University (IMSIU), Saudi Arabia, Grant No. (21-13-18-069).</a>
-                    <p>Research grant for scientific studies</p>
-                    <span class="publication-type">Research Grant</span>
-                    <div class="publication-links">
-                        <a href="#" class="publication-link" target="_blank">View Details</a>
-                    </div>
-                </div>
-                </div>
         </section>
         
         <section class="card" id="education">
@@ -1515,7 +1567,7 @@
             <div class="info-item">
                 <h3>04/2021 to Present</h3>
                 <p>Associate Professor, Mathematics Department, Hodeidah University, Yemen</p>
-            </极客时间>
+            </div>
             <div class="info-item">
                 <h3>01/2019-01/2021</h3>
                 <p>Co-Supervisor at Dr. Babasaheb Ambedkar Marathwada University, Aurangabad, India</p>
@@ -1620,6 +1672,30 @@
                 </div>
             </div>
             
+            <div class="contact-form-wrapper opnform-wrapper">
+                <div class="contact-form-heading">
+                    <i class="fas fa-paper-plane"></i>
+                    <div>
+                        <h3>Send a Message or Upload Files</h3>
+                        <p>Please use the form below to send your message and upload files directly.</p>
+                    </div>
+                </div>
+
+                <div id="opnform-success-message" class="opnform-success-message" role="status" aria-live="polite">
+                    Your message has been sent successfully. Thank you for contacting us.
+                </div>
+
+                <div class="opnform-iframe-box">
+                    <iframe
+                        class="opnform-frame"
+                        id="contact-form-vcemgl"
+                        title="Contact Form"
+                        data-src="https://opnform.com/forms/contact-form-vcemgl"
+                        src="https://opnform.com/forms/contact-form-vcemgl"
+                        scrolling="no" style="overflow:hidden;">
+                    </iframe>
+                </div>
+            </div>
             <div style="text-align: center; margin-top: 30px;">
                 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7775.834557933817!2d42.95289947415865!3d14.802447999999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTTCsDQ4JzA4LjgiTiA0MsKwNTcnMTMuMCJF!5e0!3m2!1sen!2sus!4v1717080000000!5m2!1sen!2sus&language=en" width="100%" height="300" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
             </div>
@@ -1660,10 +1736,8 @@
             let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
             
             if (scrollTop > lastScrollTop && scrollTop > 100) {
-                // Scroll down
                 header.classList.add('hidden');
             } else {
-                // Scroll up
                 header.classList.remove('hidden');
             }
             
@@ -1673,13 +1747,15 @@
         // Smooth scrolling for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
                 const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
+                if (targetId === '#') {
+                    e.preventDefault();
+                    return;
+                }
                 
                 const targetElement = document.querySelector(targetId);
                 if (targetElement) {
+                    e.preventDefault();
                     window.scrollTo({
                         top: targetElement.offsetTop - 80,
                         behavior: 'smooth'
@@ -1691,59 +1767,14 @@
         // Current year for footer
         document.querySelector('.copyright').innerHTML = `© ${new Date().getFullYear()} Dr. Mohammed S. Abdo. All rights reserved.`;
         
-        // Profile picture upload and storage
-        const uploadBtn = document.getElementById('upload-btn');
-        const profileUpload = document.getElementById('profile-upload');
-        const profilePicture = document.getElementById('profile-picture');
-        const successMessage = document.getElementById('success-message');
-        const uploadContainer = document.getElementById('upload-container');
-        
-        // Check for saved image in localStorage
-        const savedImage = localStorage.getItem('profilePicture');
-        if (savedImage) {
-            profilePicture.src = savedImage;
-            // Hide upload button if image already exists
-            uploadContainer.classList.add('hidden');
-        }
-        
-        uploadBtn.addEventListener('click', () => {
-            profileUpload.click();
-        });
-        
-        profileUpload.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = (event) => {
-                    const imageData = event.target.result;
-                    profilePicture.src = imageData;
-                    
-                    // Save the image to localStorage
-                    localStorage.setItem('profilePicture', imageData);
-                    
-                    // Hide the upload button
-                    uploadContainer.classList.add('hidden');
-                    
-                    // Show success message
-                    successMessage.style.display = 'block';
-                    setTimeout(() => {
-                        successMessage.style.display = 'none';
-                    }, 3000);
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-        
         // Set active nav link based on scroll position
-        const sections = document.querySelectorAll('section, .card');
+        const sections = document.querySelectorAll('section.card, section.hero');
         
         window.addEventListener('scroll', () => {
             let current = '';
             
             sections.forEach(section => {
                 const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                
                 if (pageYOffset >= (sectionTop - 150)) {
                     current = section.getAttribute('id');
                 }
@@ -1751,63 +1782,47 @@
             
             document.querySelectorAll('.nav-links a').forEach(link => {
                 link.classList.remove('active');
-                if (link.getAttribute('href').substring(1) === current) {
+                if (current && link.getAttribute('href').substring(1) === current) {
                     link.classList.add('active');
                 }
             });
         });
 
-        // Publication search functionality
-        const searchInput = document.getElementById('search-publications');
-        const publicationItems = document.querySelectorAll('.publication-item');
-        const publicationYears = document.querySelectorAll('.publication-year');
-        const publicationCount = document.getElementById('publication-count');
-        
-        // Set initial count
-        publicationCount.textContent = document.querySelectorAll('.publication-item').length;
-        
-        searchInput.addEventListener('input', () => {
-            const searchTerm = searchInput.value.toLowerCase();
-            let visibleCount = 0;
-            
-            // First process each publication item
-            publicationItems.forEach(item => {
-                const text = item.textContent.toLowerCase();
-                if (text.includes(searchTerm)) {
-                    item.style.display = 'block';
-                    visibleCount++;
-                } else {
-                    item.style.display = 'none';
+        // OpnForm submission listener:
+        // Shows a clear success message, then reloads the iframe so the form remains visible and empty.
+        const opnformFrame = document.getElementById('contact-form-vcemgl');
+        const opnformSuccessMessage = document.getElementById('opnform-success-message');
+
+        window.addEventListener('message', function(event) {
+            try {
+                const hostname = new URL(event.origin).hostname;
+                if (!hostname.endsWith('opnform.com')) {
+                    return;
                 }
-            });
-            
-            // Then process each year section
-            publicationYears.forEach(yearSection => {
-                const itemsInYear = yearSection.querySelectorAll('.publication-item');
-                let hasVisibleItem = false;
-                
-                // Check if any items in this year are visible
-                itemsInYear.forEach(item => {
-                    if (item.style.display !== 'none') {
-                        hasVisibleItem = true;
-                    }
-                });
-                
-                // Also check the year header
-                const yearHeader = yearSection.querySelector('h2');
-                if (yearHeader) {
-                    const headerText = yearHeader.textContent.toLowerCase();
-                    if (headerText.includes(searchTerm)) {
-                        hasVisibleItem = true;
-                    }
+
+                const data = event.data || {};
+                const submittedFormSlug = data.form && data.form.slug;
+
+                if (data.type === 'form-submitted' && (!submittedFormSlug || submittedFormSlug === 'contact-form-vcemgl')) {
+                    opnformSuccessMessage.classList.add('show');
+                    opnformSuccessMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+                    setTimeout(function() {
+                        const cleanFormUrl = opnformFrame.dataset.src || 'https://opnform.com/forms/contact-form-vcemgl';
+                        opnformFrame.src = cleanFormUrl + '?refresh=' + Date.now();
+                    }, 900);
+
+                    setTimeout(function() {
+                        opnformSuccessMessage.classList.remove('show');
+                    }, 9000);
                 }
-                
-                // Show/hide the entire year section
-                yearSection.style.display = hasVisibleItem ? 'block' : 'none';
-            });
-            
-            publicationCount.textContent = visibleCount;
+            } catch (error) {
+                // Keep the page stable if any third-party message has an unexpected format.
+                return;
+            }
         });
+
+
     </script>
 </body>
 </html>
